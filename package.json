@@ -5,13 +5,13 @@
 	"license": "MIT",
 	"type": "module",
 	"workspaces": [
-		"focus",
-		"frost"
+		"layouts/*",
+		"themes/*"
 	],
 	"chord": {
 		"plugins": [
-			"focus",
-			"frost"
+			"layouts/*",
+			"themes/*"
 		]
 	},
 	"scripts": {

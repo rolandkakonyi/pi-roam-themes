@@ -14,8 +14,9 @@ npm run check
 npm test
 ```
 
-For a single plugin, use `npm run check -w focus` and `npm test -w focus`
-(or substitute `frost`). Checks run TypeScript and Pi's plugin validator.
+For a single plugin, use `npm run check -w themes/frost` and
+`npm test -w themes/frost` (or substitute `layouts/focus`).
+Checks run TypeScript and Pi's plugin validator.
 There is no build or publishing step.
 
 For visual changes, try the checkout in a separate Pi Roam instance with
@@ -23,13 +24,22 @@ test conversations. Check light and dark mode, keyboard focus, a narrow
 phone viewport in WebKit, and desktop Chromium. Verify that disabling
 the plugin restores Pi's controls without disabling another plugin.
 
-## Add a theme
+## Add a theme or layout
 
-Give the plugin its own folder, manifest, unique ID, private package,
-README and tests. List its folder in both `workspaces` and `chord.plugins`
-in the root `package.json`, update the lockfile with npm and add it to the
-README. Keep changes scoped to that plugin so users can turn it off
-independently. Test it both alone and with the other plugins enabled.
+1. Put each independent visual theme in `themes/<name>/` and each layout
+   in `layouts/<name>/`. Use lowercase, hyphenated names. A color variant
+   of an existing theme belongs in that theme's palette, not a new plugin.
+2. Follow the structure of [Frost](themes/frost/) or [Focus](layouts/focus/).
+   Give the plugin a unique ID, a private package with `check` and `test`
+   scripts, and its own README and tests. Keep styles and preferences
+   inside the plugin. Set `"default": "off"` in the new `plugin.json` so
+   an update won't change an existing user's appearance.
+3. Run `npm install --ignore-scripts` at the root and commit the updated
+   lockfile. npm and Pi discover direct child folders automatically via
+   `workspaces` and `chord.plugins`. No registry edit is needed.
+4. Add the plugin to the appropriate section of the [catalog](README.md).
+   Run the checks above. Test switching themes, using the theme with
+   and without a layout, and restoring the original appearance.
 
 ## Submit a change
 
