@@ -1,0 +1,140 @@
+/* Follow Pi's color-scheme (including System) and leave font selection to Typography. */
+@media not (forced-colors: active) {
+	html:root:not([data-color-scheme]),
+	html:root[data-color-scheme] {
+		--frost-accent: light-dark(#0766cb, #85c1ff);
+		--frost-tint: light-dark(#1675e51c, #75b8ff29);
+		--frost-glint: light-dark(#ffffffcf, #ffffff17);
+		--frost-glass: light-dark(#ffffffcc, #253049de);
+		--frost-shadow: 0 2px 4px #10264808, 0 8px 22px #10264810, inset 0 1px var(--frost-glint);
+		--semantic-color-background-canvas: light-dark(#f9fbff, #151e30);
+		--semantic-color-background-surface: light-dark(#eef4fc, #1d293f);
+		--semantic-color-background-fill-secondary: light-dark(#e9eff8, #293750);
+		--semantic-color-background-fill-secondary-hover: light-dark(#dce7f6, #344563);
+		--semantic-color-background-fill-secondary-active: light-dark(#d0dff2, #405473);
+		--semantic-color-border-secondary: light-dark(#dbe4f1, #344158);
+		--semantic-color-text-primary: light-dark(#172538, #eff5ff);
+		--semantic-color-text-secondary: light-dark(#51637b, #b0bfd5);
+		--semantic-color-text-link: var(--frost-accent);
+		--semantic-dimension-radius-small: 9px;
+		--semantic-dimension-radius-medium: 14px;
+		--semantic-dimension-radius-large: 20px;
+	}
+
+	/* Paint the colour field behind the rail, never behind code or the transcript.
+	 * Filtering the app itself would re-anchor fixed panels and pane drag previews. */
+	[data-coding-app] {
+		background:
+			radial-gradient(ellipse at 18% 44%, light-dark(#acefe5, #235571), transparent 62%),
+			linear-gradient(145deg, light-dark(#87b7f9, #234576), light-dark(#afb2fb, #403e79));
+	}
+
+	[data-coding-app] > main {
+		background: var(--semantic-color-background-canvas);
+	}
+
+	[data-coding-sidebar],
+	[data-coding-drawer-kept] {
+		--semantic-color-background-fill-ghost-neutral-hover: light-dark(#ffffff73, #ffffff12);
+		--semantic-color-background-fill-ghost-neutral-active: var(--frost-tint);
+		--semantic-color-icon-secondary: var(--frost-accent);
+	}
+
+	[data-coding-app] [data-coding-sidebar] {
+		background: light-dark(#eaf3ffbd, #101d35b8);
+		border-inline-end-color: var(--frost-glint);
+	}
+
+	/* The drawer is portalled over content, not over the rail's colour field. */
+	:root [data-coding-drawer-kept] {
+		background: linear-gradient(150deg, light-dark(#edf6ff, #182945), var(--semantic-color-background-canvas));
+	}
+
+	[data-coding-rail] :has(> [data-coding-row][aria-current="page"]) {
+		box-shadow: inset 0 0 0 1px var(--frost-tint);
+	}
+
+	[data-coding-rail-actions] [data-icon-start] > svg,
+	[data-coding-fold] svg {
+		color: var(--frost-accent);
+	}
+
+	/* Keep the tab hit boxes and the host's window drag regions in place. */
+	:is([data-pane-tabs], [data-coding-strip]) :is([data-pane-tab], [data-coding-chip])[data-active] {
+		background: transparent;
+	}
+
+	:is([data-pane-tabs], [data-coding-strip]) :is([data-pane-tab], [data-coding-chip])::before {
+		border: none;
+		inset: 4px 2px;
+		border-radius: 999px;
+		z-index: -1;
+	}
+
+	:is([data-pane-tabs], [data-coding-strip]) :is([data-pane-tab], [data-coding-chip])[data-active]::before {
+		background: var(--frost-glass);
+		box-shadow: 0 1px 4px #10264814, inset 0 0 0 1px var(--frost-glint);
+	}
+
+	[data-coding-strip] [data-coding-chip][data-active],
+	[data-pane-tabs][data-focused] [data-pane-tab][data-active] {
+		color: var(--frost-accent);
+	}
+
+	[data-transcript-user="own"] > div:first-child {
+		background: linear-gradient(150deg, #076cd8, #0059bf);
+		border-radius: 20px;
+		border-end-end-radius: 6px;
+		color: white;
+	}
+
+	[data-transcript-user="own"] [data-transcript-quoted] {
+		background: #001c4838;
+		border-inline-start: 3px solid #ffffff99;
+		color: white;
+	}
+
+	[data-transcript-user="own"] > div:first-child :is(time, [data-transcript-note], button[aria-expanded]) {
+		color: #f0f7ff;
+	}
+
+	[data-composer] [data-composer-field] {
+		--composer-radius: 22px;
+		padding: 9px;
+		background: linear-gradient(135deg, var(--frost-glass), light-dark(#f4f8ff, #202c43));
+		border-color: var(--semantic-color-border-secondary);
+		box-shadow: var(--frost-shadow);
+	}
+
+	[data-composer] [data-composer-field]:focus-within {
+		border-color: var(--frost-accent);
+	}
+
+	[data-composer-field] :is([data-composer-send], [data-composer-stop], [data-composer-attach]) {
+		border-radius: 50%;
+	}
+
+	[data-composer-field] [data-composer-stop] svg {
+		background: currentColor;
+		clip-path: inset(20% round 2.5px);
+	}
+
+	[data-composer-field] :is([data-composer-send], [data-composer-stop]):enabled {
+		background: var(--frost-accent);
+		color: var(--semantic-color-background-canvas);
+	}
+
+	[data-composer-field] :is([data-composer-send], [data-composer-stop]):enabled:hover {
+		background: light-dark(#0057ae, #a4d1ff);
+	}
+
+	[data-composer-footer] :is([data-providers-picker="pick"], [data-figure]) {
+		border-radius: 999px;
+		background: var(--frost-glass);
+		box-shadow: inset 0 0 0 1px var(--semantic-color-border-secondary);
+	}
+
+	[data-composer-footer] :is([data-providers-picker="pick"], [data-figure]):is(:hover, [data-popup-open]) {
+		background: var(--frost-tint);
+	}
+}

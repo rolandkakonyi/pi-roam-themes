@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "rolandk.focus",
+	"version": "0.1.0",
+	"title": "Focus",
+	"description": "A date-grouped session sidebar, compact conversation header and single-row composer for Coding.",
+	"requires": ["pi.coding", "pi.environments", "pi.sessions", "pi.transcript"]
+}

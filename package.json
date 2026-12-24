@@ -1,0 +1,21 @@
+{
+	"name": "pi-roam-themes",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"workspaces": [
+		"focus",
+		"frost"
+	],
+	"chord": {
+		"plugins": [
+			"focus",
+			"frost"
+		]
+	},
+	"scripts": {
+		"check": "npm run check --workspaces",
+		"test": "npm test --workspaces"
+	}
+}

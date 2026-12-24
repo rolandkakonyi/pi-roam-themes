@@ -1,0 +1,118 @@
+/* Keep Frost's layout and amber annotation states. Pi still owns the light/dark choice. */
+@media not (forced-colors: active) {
+	html:root:where([data-frost-palette]):not([data-frost-palette="blue"]) {
+		--frost-accent: light-dark(#242424, #ededed);
+		--frost-tint: light-dark(#1818180a, #ffffff0b);
+		--frost-glint: light-dark(#ffffffba, #ffffff0c);
+		--frost-glass: light-dark(#fff, #363636);
+		--frost-shadow: 0 2px 6px #00000005, 0 6px 24px #00000009;
+		--semantic-color-background-canvas: light-dark(#fff, #212121);
+		--semantic-color-background-surface: light-dark(#f8f8f8, #1b1b1b);
+		--semantic-color-background-fill-secondary: light-dark(#f1f1f1, #303030);
+		--semantic-color-background-fill-secondary-hover: light-dark(#eaeaea, #393939);
+		--semantic-color-background-fill-secondary-active: light-dark(#e5e5e5, #404040);
+		--semantic-color-border-secondary: light-dark(#e6e6e6, #393939);
+		--semantic-color-text-primary: light-dark(#202020, #f3f3f3);
+		--semantic-color-text-secondary: light-dark(#626262, #b6b6b6);
+		--semantic-color-icon-secondary: light-dark(#606060, #c3c3c3);
+		--semantic-color-text-link: light-dark(#323232, #eee);
+
+		[data-coding-app] {
+			background: var(--semantic-color-background-canvas);
+		}
+
+		:is([data-coding-sidebar], [data-coding-drawer-kept]) {
+			background: light-dark(#f7f7f7, #181818);
+			border-inline-end-color: light-dark(#00000008, #ffffff06);
+			--semantic-color-icon-secondary: light-dark(#454545, #c6c6c6);
+			--semantic-color-background-fill-ghost-neutral-hover: light-dark(#00000009, #ffffff0d);
+		}
+
+		[data-coding-rail] :has(> [data-coding-row][aria-current="page"]) {
+			background: light-dark(#e9e9e9, #303030);
+			box-shadow: none;
+			border-radius: 11px;
+		}
+
+		[data-transcript-user="own"] > div:first-child {
+			background: var(--semantic-color-background-fill-secondary);
+			color: var(--semantic-color-text-primary);
+			border-radius: 19px;
+			border-end-end-radius: 7px;
+		}
+
+		[data-transcript-user="own"] [data-transcript-quoted] {
+			background: var(--frost-tint);
+			border-inline-start-color: var(--semantic-color-text-secondary);
+			color: inherit;
+		}
+
+		[data-transcript-user="own"] > div:first-child :is(time, [data-transcript-note], button[aria-expanded]) {
+			color: var(--semantic-color-text-secondary);
+		}
+
+		[data-composer] [data-composer-field] {
+			--composer-radius: 26px;
+			background: light-dark(#fff, #303030);
+			border-color: light-dark(#dedede, #404040);
+		}
+
+		[data-composer] [data-composer-field]:focus-within {
+			border-color: light-dark(#adadad, #666);
+		}
+
+		[data-composer-field] :is([data-composer-send], [data-composer-stop]):enabled {
+			background: light-dark(#181818, #f6f6f6);
+		}
+
+		[data-composer-field] :is([data-composer-send], [data-composer-stop]):enabled:hover {
+			background: light-dark(#383838, #ddd);
+		}
+
+		[data-composer-footer] :is([data-providers-picker="pick"], [data-figure]) {
+			box-shadow: none;
+			background: var(--semantic-color-background-fill-secondary);
+		}
+
+		[data-composer-footer] :is([data-providers-picker="pick"], [data-figure]):is(:hover, [data-popup-open]) {
+			background: var(--semantic-color-background-fill-secondary-hover);
+		}
+
+		[data-annotation-popup] {
+			background: light-dark(#fff, #303030);
+		}
+	}
+
+	html:root[data-frost-palette="graphite"] [data-transcript-user="own"] > div:first-child {
+		border-radius: 22px;
+	}
+
+	html:root[data-frost-palette="silver"] [data-transcript-user="own"] > div:first-child {
+		--semantic-color-text-secondary: light-dark(#56585b, #d1d2d4);
+		background: light-dark(#e4e5e7, #3e4043);
+		box-shadow: inset 0 0 0 1px light-dark(#0000000f, #ffffff14);
+	}
+
+	html:root[data-frost-palette="iris"] [data-transcript-user="own"] > div:first-child {
+		--semantic-color-text-primary: light-dark(#2c2354, #f6f2ff);
+		--semantic-color-text-secondary: light-dark(#625186, #d7ccfa);
+		--frost-rim: light-dark(#6858b02e, #c0afff3d);
+		background: linear-gradient(118deg, light-dark(#e0e6ff, #363863), light-dark(#e6d9fc, #504166));
+	}
+
+	html:root[data-frost-palette="pacific"] [data-transcript-user="own"] > div:first-child {
+		--semantic-color-text-primary: #fff;
+		--semantic-color-text-secondary: #eff8ff;
+		--frost-tint: #001c4838;
+		--frost-rim: #d7eaff36;
+		background: linear-gradient(118deg, light-dark(#0568d6, #0866cc), light-dark(#5044c2, #5347bc));
+	}
+
+	html:root:is([data-frost-palette="iris"], [data-frost-palette="pacific"]) [data-transcript-user="own"] > div:first-child {
+		--semantic-color-text-link: var(--semantic-color-text-primary);
+		box-shadow:
+			inset 0 0 0 1px var(--frost-rim),
+			inset 0 2px 0 light-dark(#ffffff4a, #ffffff09),
+			0 1px 3px #00000006;
+	}
+}

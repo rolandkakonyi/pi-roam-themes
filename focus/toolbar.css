@@ -1,0 +1,177 @@
+/* The native footer owns keyboard visibility and the plugin buttons. */
+html:root [data-composer-footer]:has([data-focus-pickers]) {
+	align-items: center;
+	gap: 0.25rem;
+	flex-wrap: wrap;
+	padding-inline: 0.625rem;
+	font: var(--semantic-typography-ui-secondary);
+	font-size: 0.8125rem;
+	color: var(--semantic-color-text-secondary);
+
+	&:has([data-focus-empty-more]) [data-composer-more] { display: none; }
+
+	[data-focus-pickers] {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+		flex: 1 1 0;
+	}
+	[data-focus-pickers] > [data-providers-picker="read"] {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	[data-focus-pickers] button[data-providers-picker="pick"], [data-focus-usage] {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
+		padding-inline: 0.4em;
+		min-height: 2rem;
+		font: inherit;
+		color: inherit;
+		background: transparent;
+		border: none;
+		border-radius: 10px;
+		box-shadow: none;
+		cursor: pointer;
+	}
+	[data-focus-pickers] button[data-providers-model-trigger] {
+		font-weight: 550;
+		color: var(--semantic-color-text-primary);
+	}
+	[data-providers-model-trigger] :not([data-providers-gone]) > [data-providers-name] + span { display: none; }
+	button[data-providers-picker="pick"]::after {
+		position: static;
+		inset: auto;
+		content: "";
+		flex: none;
+		width: 0.34em;
+		height: 0.34em;
+		border: solid var(--semantic-color-icon-secondary);
+		border-width: 0 1.5px 1.5px 0;
+		transform: translateY(-0.1em) rotate(45deg);
+	}
+	[data-providers-thinking] { text-transform: capitalize; }
+	[data-providers-thinking]::before {
+		content: "";
+		width: 1px;
+		height: 1em;
+		margin-inline-end: 0.25em;
+		background: var(--semantic-color-border-secondary);
+	}
+	[data-focus-usage] { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+	[data-focus-usage] svg {
+		width: 1.25em;
+		height: 1.25em;
+		transform: rotate(-90deg);
+		stroke: var(--semantic-color-background-fill-primary);
+	}
+	[data-focus-usage][data-tone="warning"] svg { stroke: var(--semantic-color-border-warning); }
+	[data-focus-usage][data-tone="negative"] svg { stroke: var(--semantic-color-border-negative); }
+	:is([data-focus-usage], [data-focus-machine], button[data-providers-picker="pick"]):is(:hover, [data-popup-open], :focus-within) {
+		background: var(--semantic-color-background-fill-secondary-hover);
+	}
+}
+
+[data-focus-machine] {
+	cursor: pointer;
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	border-radius: 10px;
+	padding-inline: 0.4rem;
+	min-height: 2rem;
+}
+[data-focus-machine]:empty { display: none; }
+[data-focus-machine] > span {
+	max-width: 9em;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+@container (inline-size <= 40rem) {
+	[data-composer-footer] [data-focus-usage] > span:first-of-type,
+	[data-composer-footer] [data-focus-machine] > span { display: none; }
+	html:root [data-composer-footer]:has([data-focus-pickers]) { gap: 0; }
+}
+@container (inline-size <= 22rem) {
+	html:root [data-composer-footer]:has([data-focus-pickers]) {
+		font-size: 0.75rem;
+		padding-inline: 0.25rem;
+		[data-providers-thinking]::after { display: none; }
+	}
+}
+@media (pointer: coarse) {
+	html:root [data-composer-footer]:has([data-focus-pickers]) [data-annotation-review-button] {
+		position: relative;
+		margin-inline: 7px;
+	}
+	html:root [data-composer-footer]:has([data-focus-pickers]) [data-annotation-review-button]::after {
+		content: "";
+		position: absolute;
+		inset: -9px -7px;
+	}
+	html:root [data-composer-footer]:has([data-focus-pickers]) :is(button[data-providers-picker="pick"], [data-focus-usage]) {
+		min-height: 44px;
+	}
+}
+
+/* The original figure buttons still open Pi's token, cache and cost breakdowns. */
+[data-focus-details] {
+	width: min(21rem, calc(100vw - 24px));
+	max-height: min(var(--available-height, 100dvh), 100dvh - 24px);
+	overflow: auto;
+	padding: 0.9rem;
+	border-radius: 20px;
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+
+	[data-focus-heading-row] {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-inline-start: 0.4rem;
+	}
+	[data-focus-heading-row] button {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--semantic-color-text-secondary);
+		cursor: pointer;
+	}
+	[data-focus-heading-row] button:hover { background: var(--semantic-color-background-fill-secondary-hover); }
+	[data-composer-figures] { display: block; margin: 0; font: inherit; }
+	[data-composer-figures] [data-figure], [data-focus-machine] {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		width: 100%;
+		min-height: 44px;
+		padding: 0.4rem;
+		color: var(--semantic-color-text-primary);
+		border-radius: 10px;
+	}
+	[data-figure] [role="meter"] { display: none; }
+	[data-figure] [data-figure-value] { display: inline; }
+	[data-figure]::before, [data-focus-machine]::before {
+		margin-inline-end: auto;
+		color: var(--semantic-color-text-secondary);
+	}
+	[data-figure="context"]::before { content: "Context used"; }
+	[data-figure="cache"]::before { content: "Cache hit rate"; }
+	[data-figure="cost"]::before { content: "Conversation cost"; }
+	[data-focus-machine]::before { content: "Working on"; }
+	[data-focus-machine]:hover { background: var(--semantic-color-background-fill-secondary-hover); }
+	[data-figure]::after { inset: 0; }
+}
+
+@media (forced-colors: active) {
+	html:root [data-composer-footer] [data-focus-usage][data-tone] svg { stroke: ButtonText; }
+}

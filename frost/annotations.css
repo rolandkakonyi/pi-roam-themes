@@ -1,0 +1,93 @@
+/* Optional rolandk.quote surfaces. Keep the native selection distinct from a saved note. */
+@media not (forced-colors: active) {
+	:root {
+		--frost-amber: light-dark(#945000, #ffca65);
+		--frost-note: light-dark(#fff7e5, #3c332a);
+		--frost-note-edge: light-dark(#efd49d, #886b3e);
+	}
+
+	[data-transcript-answer] ::highlight(rolandk-annotations) {
+		background-color: light-dark(#ffe698, #75531e);
+		text-decoration: underline light-dark(#c7850c, #ffbe47);
+	}
+
+	[data-transcript-answer] ::highlight(rolandk-annotation-jump) {
+		background-color: #ffbf47;
+		color: #281a05;
+	}
+
+	[data-message] [data-annotation-pill] {
+		--chip-fill: var(--frost-note);
+		--chip-edge: var(--frost-note-edge);
+		--chip-edge-width: 1px;
+		border-radius: 14px;
+	}
+
+	[data-message] [data-annotation-pill]:is(:hover, :focus-within) {
+		--chip-edge: var(--frost-amber);
+	}
+
+	[data-message] [data-annotation-pill] > button:first-child {
+		padding-block: 6px;
+		font: var(--semantic-typography-ui-secondary);
+	}
+
+	[data-annotation-pill] [data-annotation-comment] {
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	[data-message] [data-annotation-pill] q {
+		font: var(--semantic-typography-ui-tertiary);
+		color: light-dark(#595d68, #dbcbb7);
+	}
+
+	[data-message] [data-annotation-pill] > button:first-child svg {
+		color: var(--frost-amber);
+	}
+
+	[data-composer] [data-annotation-review-button],
+	[data-annotation-popup] [data-annotation-toolbar] button[aria-pressed="true"] {
+		border-radius: 999px;
+		background: var(--frost-note);
+		color: var(--frost-amber);
+	}
+
+	[data-composer] [data-annotation-review-button]:is(:hover, [aria-expanded="true"]) {
+		box-shadow: inset 0 0 0 1px var(--frost-note-edge);
+	}
+
+	:root [data-annotation-popup] {
+		padding: 16px;
+		border-radius: 22px;
+		border-color: var(--frost-glint);
+		background: light-dark(#fcfdfffa, #202838fa);
+		box-shadow: 0 12px 55px #03132f38, 0 0 0 1px var(--semantic-color-border-edge);
+		backdrop-filter: blur(20px);
+	}
+
+	[data-annotation-popup] [data-annotation-editor] blockquote {
+		border-inline-start: 3px solid var(--frost-note-edge);
+	}
+
+	[data-annotation-editor] textarea {
+		border-radius: 12px;
+	}
+
+	[data-annotation-popup] :is([data-annotation-actions], [data-annotation-toolbar]) button {
+		border-radius: 999px;
+	}
+
+	[data-annotation-actions] button[data-hierarchy="primary"][data-semantic="neutral"]:enabled {
+		background: var(--frost-accent);
+		color: var(--semantic-color-background-canvas);
+	}
+
+	[data-annotation-review] [data-annotation-row] {
+		margin-block: 6px;
+		padding: 4px;
+		border: 1px solid var(--frost-note-edge);
+		border-radius: 14px;
+		background: var(--frost-note);
+	}
+}
