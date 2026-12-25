@@ -225,6 +225,11 @@
 	& > div[role="presentation"] { flex: 1; min-inline-size: 0; margin: 0; }
 	& > div:has(> [data-composer-attach]) { display: contents; }
 	[data-composer-attach] { order: -1; }
+	/* The inline attach button already reserves space for the icon. */
+	[data-message] {
+		padding-inline-start: 2px;
+		&::before { inset-inline-start: 2px; }
+	}
 	:is([data-composer-attach], [data-composer-send], [data-composer-stop]) { margin-block: 2px; }
 }
 @media (width < 48rem) {
