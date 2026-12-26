@@ -100,15 +100,23 @@
 		background: linear-gradient(118deg, light-dark(#e0e6ff, #363863), light-dark(#e6d9fc, #504166));
 	}
 
-	html:root[data-frost-palette="pacific"] [data-transcript-user="own"] > div:first-child {
+	html:root:is([data-frost-palette="pacific"], [data-frost-palette="azure"]) [data-transcript-user="own"] > div:first-child {
 		--semantic-color-text-primary: #fff;
 		--semantic-color-text-secondary: #eff8ff;
 		--frost-tint: #001c4838;
 		--frost-rim: #d7eaff36;
+	}
+
+	html:root[data-frost-palette="pacific"] [data-transcript-user="own"] > div:first-child {
 		background: linear-gradient(118deg, light-dark(#0568d6, #0866cc), light-dark(#5044c2, #5347bc));
 	}
 
-	html:root:is([data-frost-palette="iris"], [data-frost-palette="pacific"]) [data-transcript-user="own"] > div:first-child {
+	html:root[data-frost-palette="azure"] [data-transcript-user="own"] > div:first-child {
+		background: linear-gradient(118deg, light-dark(#0072ce, #0871cf), light-dark(#004fbd, #0452b2));
+	}
+
+	html:root:is([data-frost-palette="iris"], [data-frost-palette="pacific"], [data-frost-palette="azure"])
+		[data-transcript-user="own"] > div:first-child {
 		--semantic-color-text-link: var(--semantic-color-text-primary);
 		box-shadow:
 			inset 0 0 0 1px var(--frost-rim),

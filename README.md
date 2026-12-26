@@ -46,6 +46,13 @@ light mode on the left and dark mode on the right.
   <img src="screenshots/pacific-dark.webp" width="49%" alt="Pacific in dark mode: blue-to-indigo messages on a neutral canvas">
 </p>
 
+#### Azure
+
+<p>
+  <img src="screenshots/azure-light.webp" width="49%" alt="Azure in light mode: sky blue to deep blue messages on a neutral canvas">
+  <img src="screenshots/azure-dark.webp" width="49%" alt="Azure in dark mode: sky blue to deep blue messages on a neutral canvas">
+</p>
+
 #### Blue
 
 <p>
