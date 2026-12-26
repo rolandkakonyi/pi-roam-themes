@@ -6,12 +6,12 @@ import {
 	useAction, useNames, usePageSlot, useSelection, useTargetNames,
 } from "@earendil-works/pi-roam/v1/web";
 import { CodingRailSections, type RailModel, type RailRow, RailRowView } from "@earendil-works/pi-roam/v1/web/coding";
-import { ComposerFooterView } from "@earendil-works/pi-roam/v1/web/transcript";
+import { ComposerFooterView, composerPart } from "@earendil-works/pi-roam/v1/web/transcript";
 import { memo, useEffect, useMemo, useState } from "react";
 import { groups, midnight } from "./groups.ts";
 import { ConversationHeader } from "./header.tsx";
 import { focus, Sessions } from "./plugin.ts";
-import { Toolbar } from "./toolbar.tsx";
+import { StartOverflow, Toolbar } from "./toolbar.tsx";
 import "./focus.css";
 
 const filter = plugin(focus.name).pageSlot<{ view: string; query: string }>("filter", {
@@ -20,6 +20,7 @@ const filter = plugin(focus.name).pageSlot<{ view: string; query: string }>("fil
 
 export default defineFacet((_host, self) => {
 	pageHold(self, ConversationHeader);
+	composerPart(self, { slot: "below", part: focus.id("start-overflow"), component: StartOverflow });
 	self.contribute(Components, [componentOf(ComposerFooterView, Toolbar, { replaces: true })]);
 	self.contribute(CodingRailSections, [
 		{ slot: "header", part: focus.id("controls"), order: 3, component: Controls },

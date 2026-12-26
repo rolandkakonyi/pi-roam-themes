@@ -17,15 +17,14 @@ export function readUsage(root: Element): Usage {
 	return usage;
 }
 
-// On phones Pi sends every footer part after the first two to More. In an existing
-// session the remote start picker renders nothing and Diff Support is a hidden observer.
+// On phones Pi sends every footer part after the first two to More. Only take over
+// the menu if we can account for every entry, regardless of plugin order.
 export function overflow(parts: readonly ComposerPart[]) {
 	const more = parts.filter((part) => part.slot === "footer").slice(2);
-	const empty = more.length > 0 && more.every(({ part }) =>
-		part === "rolandkakonyi.remotes.pi-picker" || part === "rolandk.diffs.diffs",
-	);
+	const remote = more.find(({ part }) => part === "rolandkakonyi.remotes.pi-picker");
 	// Even when other actions need More, its portal is outside the transcript scope
 	// the diff observer watches. Mount the observer in the footer itself.
 	const diff = more.find(({ part }) => part === "rolandk.diffs.diffs");
-	return { empty, diff: diff?.component };
+	const handled = more.length > 0 && more.every((entry) => entry === remote || entry === diff);
+	return { handled, diff: diff?.component, remote: remote?.component };
 }

@@ -2,21 +2,40 @@ import { Composer } from "@earendil-works/elanor-react";
 import { CloseIcon, Popover, useNarrowViewport, usePopup, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import { useMachines } from "@earendil-works/pi-roam/v1/web/environments";
 import { type SessionLocation, useConversationLocation } from "@earendil-works/pi-roam/v1/web/sessions";
-import { type ComposerFooterViewProps, ComposerParts } from "@earendil-works/pi-roam/v1/web/transcript";
+import { type ComposerButtonProps, type ComposerFooterViewProps, ComposerParts } from "@earendil-works/pi-roam/v1/web/transcript";
 import { type ComponentProps, isValidElement, type ReactNode, useCallback, useState } from "react";
 import { overflow, readUsage, type Usage } from "./usage.ts";
 import "./toolbar.css";
 
 type Place = ComponentProps<typeof SessionLocation>;
 
+function useOverflow(narrow: boolean) {
+	const parts = useRegistry(ComposerParts);
+	return narrow ? overflow([...(parts?.values() ?? [])].map(({ value }) => value)) : undefined;
+}
+
+// A new session skips ComposerFooterView. Its below slot still gets the native
+// draft actions and workspace, so an overflowed Pi picker can render directly.
+export function StartOverflow(props: ComposerButtonProps) {
+	const phone = useNarrowViewport();
+	const extra = useOverflow(phone && !props.where.session);
+	if (!extra?.handled) return null;
+	const Picker = extra.remote;
+	return (
+		<>
+			<span hidden data-focus-start-overflow="" />
+			{Picker && <Picker {...props} />}
+		</>
+	);
+}
+
 export function Toolbar(props: ComposerFooterViewProps) {
 	const { pickers, location, figures, BuiltIn } = props;
 	const phone = useNarrowViewport();
-	const parts = useRegistry(ComposerParts);
+	const extra = useOverflow(phone);
 	const actions = Composer.useActions();
 	if (!isValidElement<Place>(location) || !location.props.session) return <BuiltIn {...props} />;
 	const { session, conversation } = location.props;
-	const extra = phone ? overflow([...(parts?.values() ?? [])].map(({ value }) => value)) : undefined;
 	const Diff = extra?.diff;
 	const machine = <Machine session={session} conversation={conversation}>{location}</Machine>;
 	return (
@@ -28,7 +47,7 @@ export function Toolbar(props: ComposerFooterViewProps) {
 					insert={(value) => actions.insert(typeof value === "string" ? value : [...value], { space: true })}
 				/>
 			)}
-			<div data-focus-pickers="" data-focus-empty-more={extra?.empty ? "" : undefined}>{pickers}</div>
+			<div data-focus-pickers="" data-focus-empty-more={extra?.handled ? "" : undefined}>{pickers}</div>
 			{!phone && machine}
 			<UsageButton figures={figures}>{phone && machine}</UsageButton>
 		</>
