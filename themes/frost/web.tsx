@@ -20,6 +20,7 @@ const messages = frostPlugin.messages({
 		silver: "Silver",
 		iris: "Iris",
 		pacific: "Pacific",
+		azure: "Azure",
 		blue: "Blue",
 	},
 });

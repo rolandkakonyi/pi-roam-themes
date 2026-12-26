@@ -3,6 +3,6 @@
 	"name": "rolandk.frost",
 	"version": "0.2.0",
 	"title": "Frost",
-	"description": "Five light and dark palettes with rounded messages, a floating composer and amber annotations.",
+	"description": "Light and dark palettes with rounded messages, a floating composer and amber annotations.",
 	"requires": ["pi.preferences"]
 }

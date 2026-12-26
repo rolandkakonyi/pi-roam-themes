@@ -19,7 +19,7 @@ it("defaults to Graphite and follows the person's palette independently of Pi's 
 	root.dataset.colorScheme = "dark";
 	page.render(<div />);
 	await waitFor(() => assert.equal(root.dataset.frostPalette, "graphite"));
-	for (const palette of ["silver", "iris", "pacific", "blue", "graphite"] as const) {
+	for (const palette of ["silver", "iris", "pacific", "azure", "blue", "graphite"] as const) {
 		page.behavior.setPreference(Palette, palette);
 		await waitFor(() => assert.equal(root.dataset.frostPalette, palette));
 	}

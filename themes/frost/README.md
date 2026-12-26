@@ -3,10 +3,11 @@
 Choose **Preferences > Appearance > Frost palette**. **Graphite** (default)
 uses a gray sidebar and message bubbles with monochrome controls. **Silver**
 keeps that layout and gives your messages a stronger gray fill, a fine outline
-and a tapered corner. **Iris** and **Pacific** keep Silver's shape with a
-lavender or blue-to-indigo gradient on your messages. **Blue** restores the
-translucent blue sidebar and blue messages. Pi saves the choice per person,
-independently of **Theme** (System, Light or Dark).
+and a tapered corner. Three gradients keep Silver's shape: **Iris** is
+lavender, **Pacific** fades from blue to indigo, and **Azure** goes from
+sky blue to deep blue. **Blue** restores the translucent blue sidebar and
+blue messages. Pi saves the choice per person, independently of **Theme**
+(System, Light or Dark).
 
 All palettes round pane tabs and the composer. With
 [Pi Roam Annotations](https://github.com/rolandkakonyi/pi-roam-annotations),
