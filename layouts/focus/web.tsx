@@ -10,6 +10,7 @@ import { ComposerFooterView, composerPart } from "@earendil-works/pi-roam/v1/web
 import { memo, useEffect, useMemo, useState } from "react";
 import { groups, midnight } from "./groups.ts";
 import { ConversationHeader } from "./header.tsx";
+import { usePinnedProjects } from "./pins.tsx";
 import { focus, Sessions } from "./plugin.ts";
 import { StartOverflow, Toolbar } from "./toolbar.tsx";
 import "./focus.css";
@@ -29,11 +30,13 @@ export default defineFacet((_host, self) => {
 });
 
 function Controls({ model }: { model: RailModel }) {
+	const pins = usePinnedProjects();
 	const [{ view, query }, set] = usePageSlot(filter);
 	const remote = model.sections.some(({ part }) => part === "rolandkakonyi.remotes.sessions");
 	const search = view !== "Remote" && view !== "Projects";
 	return (
-		<div data-focus-view={view} data-searching={query.trim() ? "" : undefined}>
+		<div ref={pins.watch} data-focus-view={view} data-searching={query.trim() ? "" : undefined}>
+			{pins.subtitles}
 			<h2>Sessions</h2>
 			{search && (
 				<label data-focus-search="">
