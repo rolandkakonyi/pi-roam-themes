@@ -16,7 +16,7 @@ it("defaults to Graphite and follows the person's palette independently of Pi's 
 	page.render(<Picker label="Frost palette" description={undefined} />);
 	await page.loaded();
 	await waitFor(() => assert.equal(root.dataset.frostPalette, "graphite"));
-	for (const palette of ["Silver", "Iris", "Pacific", "Blue", "Graphite"]) {
+	for (const palette of ["Silver", "Iris", "Pacific", "Azure", "Blue", "Graphite"]) {
 		await page.user.click(page.screen.getByText("Frost palette"));
 		await page.user.click(await page.screen.findByText(palette));
 		await waitFor(() => assert.equal(root.dataset.frostPalette, palette.toLowerCase()));
