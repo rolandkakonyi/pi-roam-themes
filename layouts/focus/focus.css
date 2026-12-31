@@ -1,7 +1,10 @@
+[data-coding-rail], [data-coding-session] {
+	--focus-blue: light-dark(#0759bd, #8cbfff);
+}
+
 /* Keep the native New, More, command menu and contributed rail sections mounted. */
 [data-coding-rail]:has([data-focus-view]) {
 	--focus-well: light-dark(#0000000c, #ffffff10);
-	--focus-blue: light-dark(#0759bd, #8cbfff);
 	--focus-inset: 0.75rem;
 	--rail-row-start: var(--focus-inset);
 	--rail-row-end: var(--focus-inset);
@@ -113,22 +116,22 @@
 		padding: 0.6rem var(--focus-inset) 0.35rem;
 		color: var(--semantic-color-text-secondary);
 	}
-	[data-focus-session] {
+	:is([data-focus-session], [data-coding-pinned-item]) {
 		position: relative;
 		margin-block: 1px;
 	}
-	[data-focus-session] > div {
+	:is([data-focus-session], [data-coding-pinned-item]) > div {
 		border-radius: 12px;
 		padding-block: 0.48rem 1.55rem;
 		min-height: 3.5rem;
 		column-gap: 6px;
 	}
-	[data-focus-session] [data-coding-row-name] {
+	:is([data-focus-session], [data-coding-pinned-item]) [data-coding-row-name] {
 		white-space: normal;
 		overflow-wrap: anywhere;
 		font-weight: 500;
 	}
-	[data-focus-session] > small {
+	:is([data-focus-session], [data-coding-pinned-item]) > small {
 		position: absolute;
 		pointer-events: none;
 		inset-inline: var(--focus-inset);
@@ -144,10 +147,10 @@
 }
 
 @media not (forced-colors: active) {
-	html:root [data-coding-rail]:has([data-focus-view]) [data-focus-session] > div:has([aria-current="page"]) {
+	html:root [data-coding-rail]:has([data-focus-view]) :is([data-focus-session], [data-coding-pinned-item]) > div:has([aria-current="page"]) {
 		background: light-dark(#dfebfc, #203653);
 	}
-	[data-focus-session] [aria-current="page"] [data-coding-row-name] {
+	:is([data-focus-session], [data-coding-pinned-item]) [aria-current="page"] [data-coding-row-name] {
 		color: var(--focus-blue);
 		font-weight: 600;
 	}
@@ -188,15 +191,35 @@
 [data-title-bar][data-top-bar="phone"] [data-title-bar-title]:has([data-focus-views]) {
 	position: relative;
 	display: flex;
+	flex: 0 1 auto;
 	flex-direction: column;
 	justify-content: center;
 	gap: 0;
+	margin-inline: auto;
 	padding-inline: 1.25rem;
 	& > span { min-inline-size: 0; max-inline-size: 100%; }
 	& > span:first-child { display: flex; position: absolute; inset-inline-start: 0; }
 	& > span:has([data-coding-title])::before { content: none; }
 	[data-title-bar-subtitle] { order: 2; font-size: 0.75rem; }
 }
+/* Keep only the native row's action button in the mobile title bar. */
+[data-focus-session-actions] {
+	display: flex;
+	align-items: center;
+	flex: none;
+
+	:has([data-coding-more]) {
+		display: contents;
+		> :not([data-coding-more], :has([data-coding-more])) { display: none; }
+	}
+	button[data-coding-more] {
+		margin: 0;
+		min-inline-size: 44px;
+		min-block-size: 44px;
+		border-radius: 50%;
+	}
+}
+
 [data-focus-views] {
 	position: absolute;
 	inset: 0;
@@ -232,10 +255,17 @@
 	}
 	:is([data-composer-attach], [data-composer-send], [data-composer-stop]) { margin-block: 2px; }
 }
+
+/* Move only the placeholder so its first letter doesn't cover the native caret. */
+[data-coding-session] [data-message][data-empty]:focus:read-write:not([data-composing]) {
+	caret-color: var(--focus-blue);
+	&::before { padding-inline-start: 4px; }
+}
+
 @media (width < 48rem) {
 	[data-coding-rail] [data-focus-filters] button { min-height: 38px; }
 	[data-coding-rail] [data-focus-search] { min-height: 42px; font-size: 1rem; }
-	[data-coding-rail] [data-focus-session] [data-coding-row-name] { font-size: 0.95rem; }
+	[data-coding-rail] :is([data-focus-session], [data-coding-pinned-item]) [data-coding-row-name] { font-size: 0.95rem; }
 	[data-title-bar] [data-coding-rail-open] { border-radius: 50%; background: var(--semantic-color-background-fill-secondary); }
 }
 @media (forced-colors: active) {

@@ -5,9 +5,9 @@
 	"version": "0.1.0",
 	"type": "module",
 	"devDependencies": {
-		"@earendil-works/pi-roam": "1.11.0",
+		"@earendil-works/pi-roam": "1.12.0",
 		"@testing-library/dom": "10.4.2",
-		"@testing-library/user-event": "14.6.14",
+		"@testing-library/user-event": "14.6.15",
 		"@types/node": "22.19.19",
 		"jsdom": "31.0.1",
 		"typescript": "7.1.2"
@@ -17,6 +17,6 @@
 	},
 	"scripts": {
 		"check": "tsc -p . && pi-roam plugin check .",
-		"test": "node --import @earendil-works/pi-roam/v1/testing/page --test --test-timeout=90000 test/*.test.tsx"
+		"test": "node --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=90000 test/*.test.ts test/*.test.tsx"
 	}
 }

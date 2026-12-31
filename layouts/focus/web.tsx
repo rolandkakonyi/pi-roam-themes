@@ -2,16 +2,17 @@ import { Button, SideNavigation } from "@earendil-works/elanor-react";
 import { defineFacet, type SelectionRow, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
 import {
-	Components, componentOf, ErrorLine, FolderIcon, pageHold, plugin, SearchIcon,
+	Components, componentOf, ErrorLine, FolderIcon, plugin, SearchIcon,
 	useAction, useNames, usePageSlot, useSelection, useTargetNames,
 } from "@earendil-works/pi-roam/v1/web";
 import { CodingRailSections, type RailModel, type RailRow, RailRowView } from "@earendil-works/pi-roam/v1/web/coding";
-import { ComposerFooterView } from "@earendil-works/pi-roam/v1/web/transcript";
+import { ComposerFooterView, composerPart } from "@earendil-works/pi-roam/v1/web/transcript";
 import { memo, useEffect, useMemo, useState } from "react";
 import { groups, midnight } from "./groups.ts";
 import { ConversationHeader } from "./header.tsx";
+import { usePinnedProjects } from "./pins.tsx";
 import { focus, Sessions } from "./plugin.ts";
-import { Toolbar } from "./toolbar.tsx";
+import { StartOverflow, Toolbar } from "./toolbar.tsx";
 import "./focus.css";
 
 const filter = plugin(focus.name).pageSlot<{ view: string; query: string }>("filter", {
@@ -19,7 +20,7 @@ const filter = plugin(focus.name).pageSlot<{ view: string; query: string }>("fil
 });
 
 export default defineFacet((_host, self) => {
-	pageHold(self, ConversationHeader);
+	composerPart(self, { slot: "below", part: focus.id("start-overflow"), component: StartOverflow });
 	self.contribute(Components, [componentOf(ComposerFooterView, Toolbar, { replaces: true })]);
 	self.contribute(CodingRailSections, [
 		{ slot: "header", part: focus.id("controls"), order: 3, component: Controls },
@@ -28,11 +29,14 @@ export default defineFacet((_host, self) => {
 });
 
 function Controls({ model }: { model: RailModel }) {
+	const pins = usePinnedProjects();
 	const [{ view, query }, set] = usePageSlot(filter);
 	const remote = model.sections.some(({ part }) => part === "rolandkakonyi.remotes.sessions");
 	const search = view !== "Remote" && view !== "Projects";
 	return (
-		<div data-focus-view={view} data-searching={query.trim() ? "" : undefined}>
+		<div ref={pins.watch} data-focus-view={view} data-searching={query.trim() ? "" : undefined}>
+			<ConversationHeader model={model} />
+			{pins.subtitles}
 			<h2>Sessions</h2>
 			{search && (
 				<label data-focus-search="">

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
+// Run the DOM fixture in Chromium even though it doesn't mount a React component.
+import "@earendil-works/pi-roam/v1/testing/component";
 import { overflow, readUsage } from "../usage.ts";
 
 it("distinguishes loading or unknown context from real zero and follows Pi's warnings and formatted cost", () => {
@@ -28,14 +30,22 @@ it("distinguishes loading or unknown context from real zero and follows Pi's war
 	assert.deepEqual(readUsage(root), { percent: 95.2, tone: "negative", cost: "$8.42" });
 });
 
-it("keeps More for unknown actions and mounts an overflowed diff observer only once", () => {
+it("exposes only overflowed parts and keeps More for unknown actions", () => {
 	const button = (part: string) => ({ slot: "footer" as const, part, component: () => null });
 	const notes = button("rolandk.quote.annotations");
 	const remote = button("rolandkakonyi.remotes.pi-picker");
 	const diff = button("rolandk.diffs.diffs");
 	const control = { ...button("draft"), slot: "controls" as const };
-	assert.deepEqual(overflow([notes, control, remote, diff]), { empty: true, diff: diff.component });
-	assert.deepEqual(overflow([notes, diff, remote]), { empty: true, diff: undefined });
-	assert.deepEqual(overflow([notes, remote, diff, button("extra")]), { empty: false, diff: diff.component });
-	assert.equal(overflow([remote, diff, notes]).empty, false);
+	assert.equal(overflow([notes, diff]).handled, false);
+	assert.deepEqual(overflow([notes, control, remote, diff]), {
+		handled: true, diff: diff.component, remote: undefined,
+	});
+	assert.deepEqual(overflow([notes, diff, remote]), {
+		handled: true, diff: undefined, remote: remote.component,
+	});
+	assert.deepEqual(overflow([notes, button("extra"), diff, remote]), {
+		handled: true, diff: diff.component, remote: remote.component,
+	});
+	assert.equal(overflow([notes, remote, diff, button("extra")]).handled, false);
+	assert.equal(overflow([remote, diff, notes]).handled, false);
 });

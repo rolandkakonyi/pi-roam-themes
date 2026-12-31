@@ -6,8 +6,10 @@ opens Pi's command menu. The folder switches to the original project tree,
 including Archive and project actions. With Remote Sessions installed,
 Remote shows that plugin's own devices, projects, settings and row menus.
 
-On phones, tap the session title to show or hide Pi's tab strip. On desktop,
-the title shares the native tab band. The composer grows as you type.
+On phones, tap the session title to show or hide Pi's tab strip. Tap the
+ellipsis beside the avatar to open the session list's actions, including
+Pin, Rename and Archive, without opening the drawer. On desktop, the title
+shares the native tab band. The composer grows as you type.
 In a session, select the context ring and cost to see usage. Select a row
 for Pi's full context, cache or cost breakdown. The machine opens the
 location picker; on phones it lives in Session details.

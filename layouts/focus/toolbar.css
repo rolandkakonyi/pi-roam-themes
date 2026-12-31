@@ -1,3 +1,9 @@
+/* Don't leave an empty chip row when the remote picker has no paired Pis. */
+[data-coding-start-composer]:has([data-focus-start-overflow]) {
+	[data-composer-footer] [data-composer-more],
+	[data-composer-below]:not(:has(> * > :not([hidden]))) { display: none; }
+}
+
 /* The native footer owns keyboard visibility and the plugin buttons. */
 html:root [data-composer-footer]:has([data-focus-pickers]) {
 	align-items: center;

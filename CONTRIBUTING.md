@@ -6,7 +6,9 @@ issue first to discuss the design.
 
 ## Run the checks
 
-Use Node.js 26.15.1 or later and npm. From the repository root:
+Use Node.js 26.15.1 or later and npm. Component tests need Chrome or
+Chromium. If Pi cannot find it, set `CHROMIUM_BIN` to the browser
+executable. From the repository root:
 
 ```sh
 npm ci --ignore-scripts
