@@ -55,10 +55,35 @@
 		border-radius: 11px;
 	}
 	[data-focus-search] {
-		gap: 6px;
-		padding-inline: 10px;
 		min-height: 36px;
 		font: var(--semantic-typography-ui-secondary);
+		align-items: stretch;
+
+		label {
+			display: flex;
+			align-items: center;
+			flex: 1;
+			min-width: 0;
+			gap: 6px;
+			padding-inline-start: 10px;
+		}
+		input::-webkit-search-cancel-button { appearance: none; }
+		button {
+			display: grid;
+			place-items: center;
+			width: 44px;
+			padding: 0;
+			border: none;
+			background: transparent;
+			cursor: pointer;
+		}
+		button svg {
+			border-radius: 50%;
+			background: var(--semantic-color-text-secondary);
+			color: var(--semantic-color-background-canvas);
+		}
+		button:focus-visible svg { outline: 2px solid var(--focus-blue); outline-offset: 2px; }
+		button:hover svg { background: var(--semantic-color-text-primary); }
 	}
 	[data-focus-search]:focus-within { outline: 2px solid var(--focus-blue); }
 	[data-focus-search] svg, [data-focus-filters] svg { width: 1rem; height: 1rem; flex: none; }
@@ -260,7 +285,7 @@
 
 @media (width < 48rem) {
 	[data-coding-rail] [data-focus-filters] button { min-height: 38px; }
-	[data-coding-rail] [data-focus-search] { min-height: 42px; font-size: 1rem; }
+	[data-coding-rail]:has([data-focus-view]) [data-focus-search] { min-height: 44px; font-size: 1rem; }
 	[data-coding-rail] :is([data-focus-session], [data-coding-pinned-item]) [data-coding-row-name] { font-size: 0.95rem; }
 	[data-title-bar] [data-coding-rail-open] { border-radius: 50%; background: var(--semantic-color-background-fill-secondary); }
 }
