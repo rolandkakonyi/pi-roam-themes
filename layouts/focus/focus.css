@@ -247,8 +247,14 @@
 	[data-composer-attach] { order: -1; }
 	/* The inline attach button already reserves space for the icon. */
 	[data-message] {
-		padding-inline-start: 2px;
-		&::before { inset-inline-start: 2px; }
+		padding-inline-start: var(--focus-prompt-start, 2px);
+		&::before { inset-inline-start: var(--focus-prompt-start, 2px); }
+	}
+	/* Give the empty editor the field padding and gaps without moving the text or controls. */
+	&[data-empty]:is([data-coding-session] *) > div[role="presentation"] {
+		margin: -8px -4px;
+		--focus-prompt-start: 6px;
+		[data-message] { padding-block: calc(var(--composer-prompt-padding) + 8px); }
 	}
 	:is([data-composer-attach], [data-composer-send], [data-composer-stop]) { margin-block: 2px; }
 }
