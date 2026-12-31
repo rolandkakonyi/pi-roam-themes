@@ -17,6 +17,6 @@
 	},
 	"scripts": {
 		"check": "tsc -p . && pi-roam plugin check .",
-		"test": "node --import @earendil-works/pi-roam/v1/testing/page --test --test-timeout=90000 test/*.test.tsx"
+		"test": "node --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=90000 test/*.test.tsx"
 	}
 }
