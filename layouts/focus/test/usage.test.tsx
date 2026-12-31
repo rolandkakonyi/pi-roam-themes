@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
+// Run the DOM fixture in Chromium even though it doesn't mount a React component.
+import "@earendil-works/pi-roam/v1/testing/component";
 import { overflow, readUsage } from "../usage.ts";
 
 it("distinguishes loading or unknown context from real zero and follows Pi's warnings and formatted cost", () => {

@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, PI_WORKSPACE, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
-import { pageStandIns } from "@earendil-works/pi-roam/v1/testing/page";
+import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { usePinnedProjects } from "../pins.tsx";
 
@@ -17,14 +16,14 @@ function Rail() {
 	);
 }
 
-it("follows native pins and project renames without a Recent session list", async (test) => {
-	const page = await pageStandIns({ builtIns: ["things"] }, context);
-	test.after(() => page.close(context));
-	const project = crypto.randomUUID() as WorkspaceId;
-	const session = crypto.randomUUID() as WorkspaceId;
-	page.behavior.addChild(PI_WORKSPACE, {
-		workspace: project, kind: Project.name, name: "Northstar",
-		children: [{ workspace: session, kind: SessionWorkspace.name, name: "Sidebar" }],
+it("follows native pins and project renames without a Recent session list", async () => {
+	const page = await componentPage();
+	const by = { kind: "person", person: page.person } as const;
+	const project = await page.things.makeWorkspace({
+		workspace: page.team, kind: Project.name, name: "Northstar", input: { folder: "/tmp" }, by,
+	});
+	const session = await page.things.makeWorkspace({
+		workspace: project, kind: SessionWorkspace.name, name: "Sidebar", input: {}, by,
 	});
 	page.render(<Rail />);
 	const section = await page.screen.findByRole("region", { name: "Pinned" });
@@ -32,7 +31,7 @@ it("follows native pins and project renames without a Recent session list", asyn
 	pin.dataset.codingPinnedItem = session;
 	section.append(pin);
 	await waitFor(() => assert.equal(pin.textContent, "Northstar"));
-	page.behavior.rename(project, "Orbit");
+	await page.things.renameWorkspace({ workspace: project, name: "Orbit" });
 	await waitFor(() => assert.equal(pin.textContent, "Orbit"));
 	pin.remove();
 	await waitFor(() => assert.equal(pin.childElementCount, 0));

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
-import { pageStandIns } from "@earendil-works/pi-roam/v1/testing/page";
+import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import { useConversationHeading } from "../header.tsx";
 
@@ -10,9 +9,8 @@ function Heading() {
 	return <output>{heading?.phone ? heading.id : ""}</output>;
 }
 
-it("targets the current mobile session when the title and tab strip are reused", async (test) => {
-	const page = await pageStandIns({}, context);
-	test.after(() => page.close(context));
+it("targets the current mobile session when the title and tab strip are reused", async () => {
+	const page = await componentPage();
 	page.render(
 		<>
 			<Heading />
