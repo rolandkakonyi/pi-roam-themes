@@ -2,12 +2,12 @@ import { Button, SideNavigation } from "@earendil-works/elanor-react";
 import { defineFacet, type SelectionRow, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
 import {
-	Components, componentOf, ErrorLine, FolderIcon, plugin, SearchIcon,
+	CloseIcon, Components, componentOf, ErrorLine, FolderIcon, plugin, SearchIcon,
 	useAction, useNames, usePageSlot, useSelection, useTargetNames,
 } from "@earendil-works/pi-roam/v1/web";
 import { CodingRailSections, type RailModel, type RailRow, RailRowView } from "@earendil-works/pi-roam/v1/web/coding";
 import { ComposerFooterView, composerPart } from "@earendil-works/pi-roam/v1/web/transcript";
-import { memo, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { groups, midnight } from "./groups.ts";
 import { ConversationHeader } from "./header.tsx";
 import { usePinnedProjects } from "./pins.tsx";
@@ -38,13 +38,7 @@ function Controls({ model }: { model: RailModel }) {
 			<ConversationHeader model={model} />
 			{pins.subtitles}
 			<h2>Sessions</h2>
-			{search && (
-				<label data-focus-search="">
-					<SearchIcon />
-					<input type="search" aria-label="Search local sessions" placeholder={remote ? "Search local sessions" : "Search sessions"} value={query}
-						onChange={(event) => set({ view, query: event.target.value })} />
-				</label>
-			)}
+			{search && <SessionSearch remote={remote} query={query} onChange={(query) => set({ view, query })} />}
 			<div data-focus-filters="" role="group" aria-label="Session sources">
 				{(remote ? ["All", "Local", "Remote"] : ["All"]).map((label) => (
 					<button type="button" key={label} aria-pressed={view === label} onClick={() => set({ view: label, query: "" })}>
@@ -56,6 +50,32 @@ function Controls({ model }: { model: RailModel }) {
 					<FolderIcon />{!remote && "Projects"}
 				</button>
 			</div>
+		</div>
+	);
+}
+
+export function SessionSearch({ remote, query, onChange }: {
+	remote: boolean; query: string; onChange: (query: string) => void;
+}) {
+	const input = useRef<HTMLInputElement>(null);
+	return (
+		<div data-focus-search="">
+			<label>
+				<SearchIcon />
+				<input ref={input} type="search" aria-label="Search local sessions"
+					placeholder={remote ? "Search local sessions" : "Search sessions"} value={query}
+					onChange={(event) => onChange(event.target.value)} />
+			</label>
+			{query !== "" && (
+				<button type="button" aria-label="Clear session search"
+					onMouseDown={(event) => event.preventDefault()}
+					onClick={() => {
+						onChange("");
+						input.current?.focus();
+					}}>
+					<CloseIcon />
+				</button>
+			)}
 		</div>
 	);
 }
