@@ -1,10 +1,7 @@
-[data-coding-rail], [data-coding-session] {
-	--focus-blue: light-dark(#0759bd, #8cbfff);
-}
-
 /* Keep the native New, More, command menu and contributed rail sections mounted. */
 [data-coding-rail]:has([data-focus-view]) {
 	--focus-well: light-dark(#0000000c, #ffffff10);
+	--focus-blue: light-dark(#0759bd, #8cbfff);
 	--focus-inset: 0.75rem;
 	--rail-row-start: var(--focus-inset);
 	--rail-row-end: var(--focus-inset);
@@ -256,10 +253,9 @@
 	:is([data-composer-attach], [data-composer-send], [data-composer-stop]) { margin-block: 2px; }
 }
 
-/* Move only the placeholder so its first letter doesn't cover the native caret. */
-[data-coding-session] [data-message][data-empty]:focus:read-write:not([data-composing]) {
-	caret-color: var(--focus-blue);
-	&::before { padding-inline-start: 4px; }
+/* Reserve space for the native caret before focus so the placeholder stays put. */
+[data-coding-session] [data-message][data-empty]:read-write:not([data-composing])::before {
+	padding-inline-start: 4px;
 }
 
 @media (width < 48rem) {
