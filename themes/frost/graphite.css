@@ -111,8 +111,46 @@
 		background: linear-gradient(118deg, light-dark(#0568d6, #0866cc), light-dark(#5044c2, #5347bc));
 	}
 
-	html:root[data-frost-palette="azure"] [data-transcript-user="own"] > div:first-child {
-		background: linear-gradient(118deg, light-dark(#0072ce, #0871cf), light-dark(#004fbd, #0452b2));
+	html:root[data-frost-palette="azure"] {
+		/* Primary actions have white labels in both modes. Selected controls use dark indicators in dark mode. */
+		--semantic-color-background-fill-primary: light-dark(#0562c6, #0867cb);
+		--semantic-color-background-fill-primary-hover: light-dark(#0556b5, #0b70d5);
+		--semantic-color-background-fill-primary-active: light-dark(#044ba0, #055abb);
+		--semantic-color-background-fill-selected: light-dark(#0562c6, #68acff);
+		--semantic-color-background-fill-selected-hover: light-dark(#0556b5, #83baff);
+		--semantic-color-background-fill-selected-active: light-dark(#044ba0, #559aef);
+		--semantic-color-background-fill-ghost-hover: light-dark(#0063ce12, #69acff1f);
+		--semantic-color-background-fill-ghost-active: light-dark(#0063ce21, #69acff33);
+		--semantic-color-text-link: light-dark(#0759bd, #8cbfff);
+		--semantic-color-focus-ring: var(--semantic-color-background-fill-selected);
+		--semantic-color-focus-halo: light-dark(#0063ce4d, #69acff73);
+
+		/* Elanor uses the information colors for tertiary actions and outlined controls. */
+		--semantic-color-text-information: var(--semantic-color-text-link);
+		--semantic-color-border-information: var(--semantic-color-background-fill-selected);
+		--semantic-color-background-fill-ghost-information-hover: var(--semantic-color-background-fill-ghost-hover);
+		--semantic-color-background-fill-ghost-information-active: var(--semantic-color-background-fill-ghost-active);
+
+		[data-composer] [data-composer-field]:focus-within {
+			border-color: var(--semantic-color-focus-ring);
+		}
+
+		[data-composer-field] [data-composer-send]:enabled {
+			background: var(--semantic-color-background-fill-primary);
+			color: var(--semantic-color-text-on-primary-fill);
+		}
+
+		[data-composer-field] [data-composer-send]:enabled:hover {
+			background: var(--semantic-color-background-fill-primary-hover);
+		}
+
+		[data-composer-field] [data-composer-send]:enabled:active {
+			background: var(--semantic-color-background-fill-primary-active);
+		}
+
+		[data-transcript-user="own"] > div:first-child {
+			background: linear-gradient(118deg, light-dark(#0072ce, #0871cf), light-dark(#004fbd, #0452b2));
+		}
 	}
 
 	html:root:is([data-frost-palette="iris"], [data-frost-palette="pacific"], [data-frost-palette="azure"])

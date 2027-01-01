@@ -9,6 +9,10 @@ sky blue to deep blue. **Blue** restores the translucent blue sidebar and
 blue messages. Pi saves the choice per person, independently of **Theme**
 (System, Light or Dark).
 
+Azure also accents links, actions, selections and focus indicators across
+Pi Roam. Apps using Elanor's semantic colors inherit these accents without
+requiring Frost. The gradient stays on your messages.
+
 All palettes round pane tabs and the composer. With
 [Pi Roam Annotations](https://github.com/rolandkakonyi/pi-roam-annotations),
 saved passages, annotation pills and the review panel use amber highlights.

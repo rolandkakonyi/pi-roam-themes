@@ -16,10 +16,25 @@ it("defaults to Graphite and follows the person's palette independently of Pi's 
 	page.render(<Picker label="Frost palette" description={undefined} />);
 	await page.loaded();
 	await waitFor(() => assert.equal(root.dataset.frostPalette, "graphite"));
+	const colors = getComputedStyle(root);
+	const token = (name: string) => colors.getPropertyValue(`--semantic-color-${name}`);
+	const accents = ["background-fill-primary", "background-checkbox-selected", "focus-ring", "text-information"];
+	const stock = accents.map(token);
+	const warning = token("text-warning");
 	for (const palette of ["Silver", "Iris", "Pacific", "Azure", "Blue", "Graphite"]) {
 		await page.user.click(page.screen.getByText("Frost palette"));
 		await page.user.click(await page.screen.findByText(palette));
 		await waitFor(() => assert.equal(root.dataset.frostPalette, palette.toLowerCase()));
+		if (palette === "Azure") {
+			for (const [i, name] of accents.entries()) {
+				assert.ok(token(name), name);
+				assert.notEqual(token(name), stock[i], name);
+			}
+			assert.equal(token("background-switch-selected"), token("background-fill-selected"));
+		} else {
+			assert.deepEqual(accents.map(token), stock);
+		}
+		assert.equal(token("text-warning"), warning);
 	}
 	assert.equal(root.dataset.colorScheme, "dark");
 	assert.deepEqual(page.errors, []);
