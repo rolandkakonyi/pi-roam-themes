@@ -314,3 +314,6 @@
 [data-coding-app] button[data-transcript-activity][data-value="done"][aria-expanded="true"] > span:last-child svg {
 	transform: rotate(90deg);
 }
+
+/* A pinned Git source can include a full commit hash beside the plugin switch. */
+[data-chrome-plugins-list] { overflow-wrap: anywhere; }
