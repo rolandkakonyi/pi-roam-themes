@@ -224,6 +224,12 @@
 	& > span:has([data-coding-title])::before { content: none; }
 	[data-title-bar-subtitle] { order: 2; font-size: 0.75rem; }
 }
+
+/* Desktop apps also contributes Install as app to the session menu. */
+[data-title-bar][data-top-bar="phone"]:has([data-focus-session-actions]) [data-title-bar-item]:has([data-desktop-apps-install]) {
+	display: none;
+}
+
 /* Keep only the native row's action button in the mobile title bar. */
 [data-focus-session-actions] {
 	display: flex;
